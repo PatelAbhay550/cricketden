@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import React from "react";
+import LiveMatchAnalytics from "./LiveMatchAnalytics";
 
 export async function generateMetadata({ params }) {
   const { match: matchId } = params;
@@ -154,7 +155,8 @@ const page = async ({ params }) => {
 
   // Fetch commentary data for the current inning
   const commentaryRes = await fetch(
-    `https://assets-icc.sportz.io/cricket/v1/game/commentary?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=${matchId}&inning=${currentInning}&lang=en&page_number=1&page_size=20`
+    `https://assets-icc.sportz.io/cricket/v1/game/commentary?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=${matchId}&inning=${currentInning}&lang=en&page_number=1&page_size=20`,
+    { next: { revalidate: 10 } }
   );
 
   if (!commentaryRes.ok) {
@@ -167,7 +169,7 @@ const page = async ({ params }) => {
   // Filter out empty or invalid commentary entries
   const validCommentary = commentary.filter(
     (entry) =>
-      entry.Over &&
+      entry.Over !== undefined && entry.Over !== null &&
       entry.Batsman_Name &&
       entry.Bowler_Name &&
       entry.Runs !== undefined
@@ -264,6 +266,15 @@ const page = async ({ params }) => {
             ))}
           </div>
         </div>
+
+        {/* Commentary-derived analytics for live matches only */}
+        {(match.live === true || match.live === 1 || match.live === "true" || match.live === "1") && (
+          <LiveMatchAnalytics
+            commentary={validCommentary}
+            matchName={`${match.teama} vs ${match.teamb}`}
+            inning={currentInning}
+          />
+        )}
 
         {/* Batting Scorecard */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden mb-6">
