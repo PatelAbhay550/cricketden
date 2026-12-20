@@ -1,4 +1,5 @@
 import React from "react";
+export const dynamic = "force-dynamic";
 export const metadata = {
   title: "IPL 2024 Points Table - Cricketden",
   description:
@@ -23,10 +24,11 @@ export const metadata = {
   },
 };
 const page = async () => {
+  try {
   const response = await fetch(
     "https://ipl-stats-sports-mechanic.s3.ap-south-1.amazonaws.com/ipl/feeds/stats/148-groupstandings.js?ongroupstandings=_jqjsp&_1736750764749=",
     {
-      cache: "force-cache",
+      cache: "no-store",
     }
   );
   const text = await response.text();
@@ -100,6 +102,15 @@ const page = async () => {
       </div>
     </div>
   );
+  } catch (error) {
+    console.warn("IPL 2024 archive data unavailable:", error instanceof Error ? error.message : "Unknown error");
+    return (
+      <main className="min-h-screen bg-gray-50 dark:bg-dark px-4 py-8 text-center">
+        <h1 className="text-2xl font-bold text-primary dark:text-white">IPL 2024 Points Table</h1>
+        <p className="mt-4 text-gray-600 dark:text-gray-400">The historical data provider is temporarily unavailable. Please try again later.</p>
+      </main>
+    );
+  }
 };
 
 export default page;
