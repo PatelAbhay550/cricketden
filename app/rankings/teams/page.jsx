@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: "ICC Team Rankings - Tests, ODI, T20I | CricketDen",
     description: "Latest ICC men's team rankings for Test cricket, ODI, and T20I formats.",
-    url: "https://cricketden.live/rankings/teams",
+    url: "/rankings/teams",
     type: "website",
     site_name: "CricketDen",
   },

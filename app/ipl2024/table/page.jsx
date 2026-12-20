@@ -10,7 +10,7 @@ export const metadata = {
     title: "IPL 2024 Points Table - Cricketden",
     description:
       "IPL 2024 Points Table, A dashboard that displays the points table of the IPL 2024 season for MI, CSK, RCB, RR, PBKS, KKR, DC, and SRH.",
-    url: "https://cricketden.vercel.app/ipl2024/table",
+    url: "/ipl2024/table",
     type: "website",
     site_name: "Cricketden",
     images: [

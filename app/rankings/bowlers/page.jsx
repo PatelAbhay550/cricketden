@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: "ICC Bowler Rankings - Tests, ODI, T20I | CricketDen",
     description: "Latest ICC bowler rankings for Test cricket, ODI, and T20I formats.",
-    url: "https://cricketden.live/rankings/bowlers",
+    url: "/rankings/bowlers",
     type: "website",
     site_name: "CricketDen",
   },

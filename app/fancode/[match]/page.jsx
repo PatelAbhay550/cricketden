@@ -9,7 +9,9 @@ export async function generateMetadata({params}){
   const m=await load(params.match);
   if(!m)return {title:"Match data unavailable - Cricketden",robots:{index:false,follow:true}};
   const names=m.teams.map(t=>t.name).filter(Boolean).join(" vs ")||m.name;
-  return {title:`${names} | ${m.series} - Cricketden`,description:`Follow ${names} with scorecard, commentary, match information and available analytics on Cricketden.`};
+  const title = `${names} | ${m.series} - CricketDen`;
+  const description = `Follow ${names} with scorecard, commentary, match information and available analytics on CricketDen.`;
+  return {title,description,alternates:{canonical:m.href},openGraph:{title,description,url:m.href},twitter:{title,description}};
 }
 export default async function Page({params}){
  const match=await load(params.match);

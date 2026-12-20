@@ -13,6 +13,7 @@ export async function generateMetadata({ params }) {
   if (!res.ok) {
     return {
       title: "Player Not Found",
+      robots: { index: false, follow: true },
       description: "No player data found for the given ID.",
     };
   }
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }) {
   if (!player) {
     return {
       title: "Player Not Found",
+      robots: { index: false, follow: true },
       description: "No player data found for the given ID.",
     };
   }
@@ -39,10 +41,11 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
+    alternates: { canonical: `/players/${id}` },
     openGraph: {
       title,
       description,
-      url: `/player/${id}`,
+      url: `/players/${id}`,
       images: [
         {
           url: `https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg/prd/assets/players/generic/colored/${player.id}.png`,

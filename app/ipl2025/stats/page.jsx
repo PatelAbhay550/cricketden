@@ -10,7 +10,7 @@ export const metadata = {
     title: "IPL 2025 All Stats| Runs, Wickets, Fours, Sixes - Cricketden",
     description:
       "IPL 2025 All Stats, A dashboard that displays the top run scorers, top wicket takers, most fours, and most sixes from players of the IPL 2025 season from  MI, CSK, RCB, RR, PBKS, KKR, DC, SRH, GT, and LSG ",
-    url: "https://cricketden.vercel.app/IPL-2025/stats",
+    url: "/ipl2025/stats",
     type: "website",
     site_name: "Cricketden",
     images: [

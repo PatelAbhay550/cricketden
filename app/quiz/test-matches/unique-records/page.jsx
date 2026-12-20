@@ -12,7 +12,7 @@ export const metadata = {
         title: 'Test Cricket Unique Records Quiz - Test your Knowledge',
         description:
             'Test your knowledge of unique records in Test cricket with our interactive quiz. Challenge yourself and learn more about the game!',
-        url: 'https://cricketden.live/quiz/test-matches/unique-records',
+        url: '/quiz/test-matches/unique-records',
         images: [
             {
             url: 'https://github.com/PatelAbhay550/cricketden/blob/main/public/terecordsunique.png?raw=true',

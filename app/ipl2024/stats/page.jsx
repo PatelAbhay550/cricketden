@@ -12,7 +12,7 @@ export const metadata = {
     title: "IPL 2024 Stats - Cricketden",
     description:
       "IPL 2024 Stats, A dashboard that displays various statistics of the IPL 2024 season for MI, CSK, RCB, RR, PBKS, KKR, DC, and SRH.",
-    url: "https://cricketden.vercel.app/ipl2024/stats",
+    url: "/ipl2024/stats",
     type: "website",
     site_name: "Cricketden",
     images: [
