@@ -1,31 +1,5 @@
-import PlayersPage from '@/components/Players'
-import React from 'react'
-
-const metaMetadata = {
-  title: 'Players - CricketDen ',
-  description: 'Explore player profiles, stats, and achievements in the world of cricket. Stay updated with the latest player information and performance metrics.',
-  keywords: ['Cricket Players', 'Player Profiles', 'Cricket Stats', 'Cricket Achievements', 'Player Information'],
-  openGraph: {
-    title: 'Players - CricketDen',
-    description: 'Explore player profiles, stats, and achievements in the world of cricket. Stay updated with the latest player information and performance metrics.',
-    url: 'https://cricketden.live/players',
-    siteName: 'CricketDen',
-    images: [
-      {
-        url: 'https://cricketden.live/og-image-players.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Players - CricketDen',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
+import Link from "next/link";
+export const metadata={title:"Cricket players | CricketDen",robots:{index:false,follow:true},alternates:{canonical:"/players"}};
+export default function PlayersPage(){
+ return <main className="max-w-5xl mx-auto p-6"><h1 className="text-2xl font-bold">Cricket players</h1><p className="my-3 text-sm text-neutral-500">Browse available player performances in recent scorecards and rankings.</p><div className="flex gap-4 text-primary dark:text-rose-300 text-sm"><Link href="/stats">Statistics explorer</Link><Link href="/rankings">Player rankings</Link></div></main>;
 }
-const page = () => {
-  return (
-    <PlayersPage/>
-  )
-}
-
-export default page

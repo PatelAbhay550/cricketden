@@ -9,7 +9,7 @@ export const metadata = {
     title: "IPL 2024 Matches - Cricketden",
     description:
       "IPL 2024 Matches, A dashboard that displays the schedule of the IPL 2024 season for MI, CSK, RCB, RR, PBKS, KKR, DC, and SRH.",
-    url: "https://cricketden.vercel.app/ipl2024",
+    url: "/ipl2024",
     type: "website",
     site_name: "Cricketden",
     images: [

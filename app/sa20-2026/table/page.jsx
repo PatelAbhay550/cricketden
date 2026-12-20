@@ -10,7 +10,7 @@ export const metadata = {
     title: "SA20 2026 Points Table - Cricketden",
     description:
       "SA20 2026 Points Table, A dashboard that displays the points table of the SA20 2026 season.",
-    url: "https://cricketden.live/sa20-2026/table",
+    url: "/sa20-2026/table",
     type: "website",
     site_name: "CricketDen",
     images: [

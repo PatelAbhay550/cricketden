@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: "ICC All-Rounder Rankings - Tests, ODI, T20I | CricketDen",
     description: "Latest ICC all-rounder rankings for Test cricket, ODI, and T20I formats.",
-    url: "https://cricketden.live/rankings/all-rounders",
+    url: "/rankings/all-rounders",
     type: "website",
     site_name: "CricketDen",
   },

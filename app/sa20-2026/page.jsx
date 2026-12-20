@@ -10,7 +10,7 @@ export const metadata = {
     title: "SA20 2026 Live Score and Commentary - Cricketden",
     description:
       "SA20 2026, A dashboard that displays the live match with commentary of the SA20 2026 season.",
-    url: "https://cricketden.live/sa20-2026",
+    url: "/sa20-2026",
     type: "website",
     site_name: "CricketDen",
     images: [

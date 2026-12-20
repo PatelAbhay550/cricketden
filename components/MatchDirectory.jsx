@@ -1,9 +1,12 @@
 "use client";
-import React,{useState,useMemo} from "react";
+import React,{useState,useMemo,useEffect} from "react";
 import Link from "next/link";
+import {useRouter} from "next/navigation";
 const sections=[["live","Live"],["upcoming","Upcoming"],["recent","Results"],["all","All matches"]];
 function time(s){let d=new Date(s);return isNaN(+d)?"":new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(d)+" IST"}
 export default function MatchDirectory({matches=[],errors=0}){
+ const router=useRouter();
+ useEffect(()=>{const id=setInterval(()=>{if(document.visibilityState==="visible")router.refresh();},60000);return ()=>clearInterval(id);},[router]);
  const [tab,setTab]=useState(matches.some(m=>m.status==="live")?"live":"all"),[series,setSeries]=useState(""),[search,setSearch]=useState("");
  const source=matches.filter(m=>tab==="all"||m.status===tab),seriesNames=[...new Set(source.map(m=>m.series))].sort();
  const filtered=useMemo(()=>source.filter(m=>(!series||series===m.series)&&[m.series,m.format,m.venue,...m.teams.map(t=>t.name+" "+t.short)].filter(Boolean).join(" ").toLowerCase().includes(search.trim().toLowerCase())).sort((a,b)=>tab==="recent"?new Date(b.start)-new Date(a.start):new Date(a.start)-new Date(b.start)),[matches,tab,series,search]);

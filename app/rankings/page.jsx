@@ -8,14 +8,14 @@ export const metadata = {
   openGraph: {
     title: "ICC Batter Rankings - Tests, ODI, T20I | CricketDen",
     description: "Latest ICC batter rankings for Test cricket, ODI, and T20I formats.",
-    url: "https://cricketden.live/rankings",
+    url: "/rankings",
     type: "website",
     site_name: "CricketDen",
   },
 };
 
 const fetchRankings = async (compType) => {
-  const url = `https://assets-icc.sportz.io/cricket/v1/ranking?client_id=tPZJbRgIub3Vua93/DWtyQ==&comp_type=${compType}&date=20251225&feed_format=json&lang=en&type=1`;
+  const url = `https://assets-icc.sportz.io/cricket/v1/ranking?client_id=tPZJbRgIub3Vua93/DWtyQ==&comp_type=${compType}&feed_format=json&lang=en&type=1`;
   
   try {
     const res = await fetch(url); 

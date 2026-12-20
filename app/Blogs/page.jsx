@@ -13,9 +13,10 @@ export const metadata = {
     
 };
 
+export const revalidate = 60;
 const page = async () => {
-  const blogs = await getBlogs();
-  console.log(blogs)
+  const blogs = await getBlogs().catch(()=>[]);
+  if (!blogs.length) return <main className="max-w-5xl mx-auto p-6"><h1 className="text-2xl font-bold">Cricket news and analysis</h1><p className="mt-3 text-sm text-neutral-500">Articles are temporarily unavailable. Please check back soon.</p><Link className="mt-4 inline-block text-primary" href="/">Browse cricket matches</Link></main>;
   const featuredblog = blogs[0];
   
   

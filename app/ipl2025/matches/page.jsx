@@ -10,7 +10,7 @@ export const metadata = {
     title: "IPL 2025 Live Matches and Schedule - Cricketden",
     description:
       "IPL 2025 Matches, A dashboard that displays the matches of the IPL 2025 season for MI, CSK, RCB, RR, PBKS, KKR, DC, and SRH.",
-    url: "https://cricketden.vercel.app/IPL-2025/matches",
+    url: "/ipl2025/matches",
     type: "website",
     site_name: "Cricketden",
     images: [

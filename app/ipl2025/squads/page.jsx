@@ -19,7 +19,7 @@ export const metadata = {
     title: "IPL 2025 All Squads - Cricketden",
     description:
       "IPL 2025 All Squads, A dashboard that displays all the players of the IPL 2025 season from  MI, CSK, RCB, RR, PBKS, KKR, DC, SRH, GT and LSG ",
-    url: "https://cricketden.vercel.app/IPL-2025/squads",
+    url: "/ipl2025/squads",
     type: "website",
     site_name: "Cricketden",
     images: [
