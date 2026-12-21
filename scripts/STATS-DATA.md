@@ -1,0 +1,6 @@
+# Stats Lab data sources
+- Historical query engine: Cricsheet's tests_json.zip, odis_json.zip and t20s_json.zip, retrieved 2026-12-21. ODC Attribution License, copied with generated data. Rebuild with `python scripts/build-stats-data.py --download`. The generated chunks contain a compressed aggregation of public match data (not raw commentary). Coverage and archive end dates are embedded in the dataset. The archive is not exhaustive.
+- ICC: public player profile v2 and v1, career records and rankings already implemented; verified sample profile and rankings; separate official totals on the Rohit/Head page. Previous REA evidence ID ev_e3708dc3aa6f9338ee196fd70654afebf5570b31faa7b2addb050cad0837011e.
+- BCCI: public JavaScript assets 11.js, 16.js, 18.js captured from international fixtures. REA structure-only evidence ev_e0c218f945b7d65f0967c1b395772a90498f69e504b2231ab0a2a5499cf6aaaa. `https://stats.bcci.tv/match/results/?page=1&size=5` returned 200 and complete results including venue and result. Displayed separately; not mixed with the archive.
+- FanCode: existing live fixtures, scorecards and commentary integration; no full archive coverage established, so do not use it to infer historical rankings.
+- Cricket South Africa: site returned an Azure WAF JavaScript challenge; no usable public dataset verified, no bypass attempted.
