@@ -13,7 +13,7 @@ export default function MatchError({ error, reset }) {
         
         <div className="p-6 text-center">
           <p className="text-gray-600 dark:text-gray-400 mb-6 text-sm">
-            We couldn't load the match details. This might be due to a network error or the match might not exist.
+            Match details are not available right now. Please try again.
           </p>
           
           <div className="space-y-3">
@@ -32,13 +32,7 @@ export default function MatchError({ error, reset }) {
             </Link>
           </div>
           
-          {error?.message && (
-            <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
-              <p className="text-xs text-accent dark:text-accent-light">
-                Error: {error.message}
-              </p>
-            </div>
-          )}
+
         </div>
       </div>
     </div>
