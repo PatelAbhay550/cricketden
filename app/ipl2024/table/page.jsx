@@ -107,7 +107,7 @@ const page = async () => {
     return (
       <main className="min-h-screen bg-gray-50 dark:bg-dark px-4 py-8 text-center">
         <h1 className="text-2xl font-bold text-primary dark:text-white">IPL 2024 Points Table</h1>
-        <p className="mt-4 text-gray-600 dark:text-gray-400">The historical data provider is temporarily unavailable. Please try again later.</p>
+        <p className="mt-4 text-gray-600 dark:text-gray-400">Historical statistics are temporarily unavailable. Please try again later.</p>
       </main>
     );
   }

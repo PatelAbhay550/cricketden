@@ -15,6 +15,6 @@ export async function generateMetadata({params}){
 }
 export default async function Page({params}){
  const match=await load(params.match);
- if(!match)return <main className="max-w-3xl mx-auto p-6"><h1 className="text-xl font-bold">Match data unavailable</h1><p className="text-sm text-neutral-500 my-4">This fixture is not available from the FanCode feed right now.</p><Link href="/" className="text-primary underline">Browse all matches</Link></main>;
+ if(!match)return <main className="max-w-3xl mx-auto p-6"><h1 className="text-xl font-bold">Match data unavailable</h1><p className="text-sm text-neutral-500 my-4">Match details are temporarily unavailable. Please try again later.</p><Link href="/" className="text-primary underline">Browse all matches</Link></main>;
  return <MatchCentre match={match}/>;
 }

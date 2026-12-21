@@ -18,7 +18,7 @@ function CareerTable({formats,bowling=false}){
 }
 export default async function PlayerPage({params}){
  const p=await getICCPlayer(params.id);
- if(!p)return <main className="max-w-5xl mx-auto p-6 min-h-[60vh]"><h1 className="text-2xl font-bold">Player profile unavailable</h1><p className="text-sm text-neutral-500 mt-2">The ICC feed did not return this profile.</p><Link className="inline-block mt-4 text-primary dark:text-rose-300" href="/rankings">Browse rankings</Link></main>;
+ if(!p)return <main className="max-w-5xl mx-auto p-6 min-h-[60vh]"><h1 className="text-2xl font-bold">Player profile unavailable</h1><p className="text-sm text-neutral-500 mt-2">This player profile is not available right now.</p><Link className="inline-block mt-4 text-primary dark:text-rose-300" href="/rankings">Browse rankings</Link></main>;
  const formats=Array.isArray(p.stats?.format)?p.stats.format:[],female=/^(w|f|female|women)$/i.test(String(p.gender)),sportFormats=female?[["odiw","ODI"],["t20w","T20I"]]:[["test","Test"],["odi","ODI"],["t20","T20I"]];
  return <main className="max-w-6xl mx-auto px-3 sm:px-5 py-6 space-y-5 text-neutral-900 dark:text-neutral-100">
  <Link href="/rankings" className="text-sm text-primary dark:text-rose-300 hover:underline">← ICC rankings</Link>
