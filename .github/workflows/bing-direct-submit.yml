@@ -1,5 +1,8 @@
 name: Submit sitemap directly to Bing
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bing-direct-submit.yml']
   workflow_dispatch:
     inputs:
       offset:
@@ -10,6 +13,7 @@ permissions:
   contents: read
 jobs:
   submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Run direct Bing submission once'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
