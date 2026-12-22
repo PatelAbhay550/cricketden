@@ -1,0 +1,67 @@
+name: Submit sitemap directly to Bing
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: Number of sitemap URLs to skip (use only when resuming)
+        required: false
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+      OFFSET: ${{ inputs.offset }}
+    steps:
+      - name: Check quota and submit sitemap
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET
+          site = 'https://cricketden.vercel.app/'
+          secret = os.environ.get('BING_WEBMASTER_API_KEY', '').strip()
+          if not secret:
+              raise SystemExit('Missing repository secret BING_WEBMASTER_API_KEY')
+          try:
+              offset = int(os.environ.get('OFFSET', '0') or 0)
+          except ValueError:
+              raise SystemExit('Offset must be an integer')
+          if offset < 0:
+              raise SystemExit('Offset must not be negative')
+          base = 'https://ssl.bing.com/webmaster/api.svc/json/'
+          def call(method, params=None, data=None):
+              query = urllib.parse.urlencode({'apikey': secret, **(params or {})})
+              body = None if data is None else json.dumps(data).encode()
+              request = urllib.request.Request(base + method + '?' + query, data=body, headers={'Content-Type':'application/json; charset=utf-8'})
+              try:
+                  with urllib.request.urlopen(request, timeout=45) as response:
+                      return response.status, json.load(response)
+              except urllib.error.HTTPError as error:
+                  raise SystemExit(f'Bing {method} HTTP {error.code}; submission not confirmed') from None
+              except Exception as error:
+                  raise SystemExit(f'Bing {method} failed: {type(error).__name__}') from None
+          root = ET.fromstring(urllib.request.urlopen(site + 'sitemap.xml', timeout=30).read())
+          urls = list(dict.fromkeys(el.text.strip() for el in root.findall('{*}url/{*}loc') if el.text and el.text.strip().startswith(site)))
+          if not urls:
+              raise SystemExit('No in-scope URLs in sitemap')
+          _, result = call('GetUrlSubmissionQuota', {'siteUrl':site})
+          quota = result.get('d')
+          if not isinstance(quota, dict) or not isinstance(quota.get('DailyQuota'), int):
+              raise SystemExit('Unexpected Bing quota response')
+          daily = max(0, quota['DailyQuota'])
+          print(f'Bing daily quota remaining: {daily}; sitemap URLs: {len(urls)}')
+          selected = urls[offset:offset + daily]
+          if not selected:
+              raise SystemExit('No URLs submitted: quota exhausted or offset beyond sitemap')
+          submitted = 0
+          for start in range(0, len(selected), 100):
+              batch = selected[start:start + 100]
+              status, result = call('SubmitUrlBatch', data={'siteUrl':site,'urlList':batch})
+              if status != 200 or result != {'d':None}:
+                  raise SystemExit('Unexpected Bing submission response; not confirmed')
+              submitted += len(batch)
+              print(f'Bing HTTP 200; accepted {len(batch)} URLs; running total {submitted}')
+          print(f'Submitted {submitted} of {len(urls)} sitemap URLs; next offset: {offset + submitted}')
+          PY
