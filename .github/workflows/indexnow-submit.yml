@@ -1,0 +1,44 @@
+name: Submit CricketDen sitemap to IndexNow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/indexnow-submit.yml']
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Submit all sitemap URLs
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          host = 'cricketden.vercel.app'
+          origin = 'https://' + host
+          key = '2d801d6a6636494e9537d1b316b121ba'
+          key_url = origin + '/' + key + '.txt'
+          for attempt in range(24):
+              try:
+                  if urllib.request.urlopen(key_url, timeout=10).read().decode().strip() == key:
+                      break
+              except (urllib.error.URLError, TimeoutError):
+                  pass
+              time.sleep(10)
+          else:
+              raise SystemExit('IndexNow ownership key is not live')
+          root = ET.fromstring(urllib.request.urlopen(origin + '/sitemap.xml', timeout=30).read())
+          urls = list(dict.fromkeys(el.text.strip() for el in root.findall('{*}url/{*}loc') if el.text and el.text.strip().startswith(origin + '/')))
+          if not urls or len(urls) > 10000:
+              raise SystemExit('Unexpected sitemap URL count')
+          payload = json.dumps({'host':host,'key':key,'keyLocation':key_url,'urlList':urls}).encode()
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type':'application/json; charset=utf-8'}, method='POST')
+          try:
+              with urllib.request.urlopen(request, timeout=45) as response:
+                  print(f'IndexNow HTTP {response.status}; submitted {len(urls)} URLs')
+                  print(response.read().decode())
+          except urllib.error.HTTPError as error:
+              print(f'IndexNow HTTP {error.code}: {error.read().decode()}')
+              raise
+          PY
