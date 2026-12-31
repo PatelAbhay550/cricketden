@@ -20,3 +20,16 @@ test('missing data is rejected, missing runs stay unknown',()=>{
  const d=deliveryGrid([{pitchLine:"ON_THE_STUMPS",pitchLength:"FULL",totalRuns:null}]);
  assert.equal(d.cells[2][2].knownRuns,0);
 });
+
+
+test('categorical and measured markers remain distinguishable; no wagon coordinate substitution',()=>{
+ const g=deliveryGrid([{pitchLine:"OUTSIDE_OFFSTUMP",pitchLength:"GOOD_LENGTH",totalRuns:0,wagonX:45,wagonY:120},{pitchCoordinates:{x:.55,y:.35,system:"pitch-normalized"},isFour:true,totalRuns:4},{pitchCoordinates:{x:.1,y:6,system:"meters-striker-to-bowler"},isWicket:true},{pitchCoordinates:{x:100,y:.5,system:"pitch-normalized"}},{pitchCoordinates:{x:.4,y:.5}}]);
+ assert.equal(g.mapped,1);assert.equal(g.markers.length,3);
+ assert.equal(g.markers[0].position,null);assert.equal(g.markers[0].outcome,"dot");
+ assert.deepEqual(g.markers[1].position,{x:.55,y:.35});assert.equal(g.markers[1].outcome,"boundary");
+ assert.equal(g.markers[2].outcome,"wicket");
+});
+test('coordinate-only records can be imported without inventing categories',()=>{
+ const d=parseHeatmapImport([{pitchCoordinates:{x:.3,y:.4,system:"pitch-normalized"},totalRuns:1}]);
+ assert.equal(d.balls.length,1);const g=deliveryGrid(d.balls);assert.equal(g.mapped,0);assert.equal(g.markers.length,1);
+});
